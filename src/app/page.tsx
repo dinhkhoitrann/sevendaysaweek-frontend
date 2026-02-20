@@ -1,65 +1,95 @@
-import Image from "next/image";
+import { SearchForm } from '@/components';
+import styles from './page.module.scss';
+
+const popularDestinations = [
+  { name: 'Berlin', country: 'Germany', emoji: '🇩🇪' },
+  { name: 'Munich', country: 'Germany', emoji: '🇩🇪' },
+  { name: 'Paris', country: 'France', emoji: '🇫🇷' },
+  { name: 'Rome', country: 'Italy', emoji: '🇮🇹' },
+  { name: 'London', country: 'UK', emoji: '🇬🇧' },
+  { name: 'Amsterdam', country: 'Netherlands', emoji: '🇳🇱' },
+];
 
 export default function Home() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
+    <div className={styles.page}>
+      {/* Hero Section */}
+      <section className={styles.hero}>
+        <div className={styles.heroContent}>
+          <h1 className={styles.heroTitle}>
+            Find hotels for your next trip
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+          <p className={styles.heroSubtitle}>
+            Search and book hotels at the best prices
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+        <div className={styles.searchContainer}>
+          <SearchForm variant="hero" />
         </div>
-      </main>
+      </section>
+
+      {/* Benefits Section */}
+      <section className={styles.benefits}>
+        <div className={styles.container}>
+          <div className={styles.benefitsGrid}>
+            <div className={styles.benefitCard}>
+              <span className={styles.benefitIcon}>💰</span>
+              <h3>Best Price Guarantee</h3>
+              <p>We match any lower price you find</p>
+            </div>
+            <div className={styles.benefitCard}>
+              <span className={styles.benefitIcon}>🔄</span>
+              <h3>Free Cancellation</h3>
+              <p>Flexible booking with most hotels</p>
+            </div>
+            <div className={styles.benefitCard}>
+              <span className={styles.benefitIcon}>📞</span>
+              <h3>24/7 Support</h3>
+              <p>Round-the-clock customer service</p>
+            </div>
+            <div className={styles.benefitCard}>
+              <span className={styles.benefitIcon}>⭐</span>
+              <h3>Verified Reviews</h3>
+              <p>Real reviews from real guests</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Popular Destinations */}
+      <section className={styles.destinations}>
+        <div className={styles.container}>
+          <h2 className={styles.sectionTitle}>Popular Destinations</h2>
+          <div className={styles.destinationsGrid}>
+            {popularDestinations.map((dest) => (
+              <a
+                key={dest.name}
+                href={`/hotels?city=${dest.name}`}
+                className={styles.destinationCard}
+              >
+                <span className={styles.destinationEmoji}>{dest.emoji}</span>
+                <div className={styles.destinationInfo}>
+                  <h3>{dest.name}</h3>
+                  <p>{dest.country}</p>
+                </div>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CTA Section */}
+      <section className={styles.cta}>
+        <div className={styles.container}>
+          <div className={styles.ctaContent}>
+            <h2>Join for free and save more</h2>
+            <p>Get exclusive member-only deals and instant savings up to 50%</p>
+            <a href="/register" className={styles.ctaButton}>
+              Join for free
+            </a>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }

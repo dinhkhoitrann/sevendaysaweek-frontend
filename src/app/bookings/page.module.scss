@@ -1,0 +1,179 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.page {
+  min-height: 100%;
+  padding: $spacing-xl 0 $spacing-3xl;
+}
+
+.container {
+  @include container;
+}
+
+.header {
+  margin-bottom: $spacing-xl;
+
+  h1 {
+    font-size: $font-size-2xl;
+    font-weight: $font-weight-bold;
+    color: $text-primary;
+    margin-bottom: $spacing-xs;
+
+    @include media-up($breakpoint-md) {
+      font-size: $font-size-3xl;
+    }
+  }
+
+  p {
+    font-size: $font-size-base;
+    color: $text-secondary;
+    margin: 0;
+  }
+}
+
+.loading,
+.error,
+.empty {
+  @include flex-center;
+  flex-direction: column;
+  gap: $spacing-md;
+  padding: $spacing-3xl;
+  text-align: center;
+
+  p {
+    color: $text-secondary;
+    margin: 0;
+  }
+}
+
+.error {
+  background-color: rgba($error-color, 0.05);
+  border-radius: $radius-lg;
+
+  p {
+    color: $error-color;
+  }
+}
+
+.empty {
+  background-color: $bg-white;
+  border-radius: $radius-lg;
+  border: 2px dashed $border-color;
+
+  h2 {
+    margin-bottom: $spacing-xs;
+  }
+}
+
+.emptyIcon {
+  font-size: 4rem;
+  opacity: 0.5;
+}
+
+.bookingsList {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-lg;
+}
+
+.bookingCard {
+  @include card;
+  padding: $spacing-lg;
+}
+
+.bookingHeader {
+  @include flex-between;
+  margin-bottom: $spacing-lg;
+  padding-bottom: $spacing-md;
+  border-bottom: 1px solid $border-light;
+
+  > div {
+    display: flex;
+    gap: $spacing-sm;
+  }
+}
+
+.bookingId {
+  font-size: $font-size-sm;
+  color: $text-light;
+}
+
+.bookingContent {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $spacing-lg;
+  margin-bottom: $spacing-lg;
+
+  @include media-up($breakpoint-md) {
+    grid-template-columns: 1fr 2fr;
+  }
+}
+
+.roomInfo {
+  h3 {
+    font-size: $font-size-lg;
+    font-weight: $font-weight-semibold;
+    color: $text-primary;
+    margin-bottom: $spacing-xs;
+  }
+
+  p {
+    font-size: $font-size-sm;
+    color: $text-secondary;
+    margin: 0;
+  }
+}
+
+.dates {
+  display: flex;
+  align-items: center;
+  gap: $spacing-md;
+  flex-wrap: wrap;
+}
+
+.dateItem {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-xs;
+}
+
+.dateLabel {
+  font-size: $font-size-xs;
+  color: $text-light;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.dateValue {
+  font-size: $font-size-base;
+  font-weight: $font-weight-medium;
+  color: $text-primary;
+}
+
+.dateArrow {
+  font-size: $font-size-xl;
+  color: $text-light;
+}
+
+.bookingFooter {
+  @include flex-between;
+  padding-top: $spacing-md;
+  border-top: 1px solid $border-light;
+}
+
+.price {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-xs;
+}
+
+.priceLabel {
+  font-size: $font-size-xs;
+  color: $text-light;
+}
+
+.priceValue {
+  font-size: $font-size-xl;
+  font-weight: $font-weight-bold;
+  color: $primary-color;
+}

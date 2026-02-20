@@ -1,0 +1,78 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.header {
+  background-color: $primary-color;
+  padding: $spacing-md 0;
+  position: sticky;
+  top: 0;
+  z-index: $z-sticky;
+  box-shadow: $shadow-md;
+}
+
+.container {
+  @include container;
+  @include flex-between;
+}
+
+.logo {
+  text-decoration: none;
+}
+
+.logoText {
+  font-size: $font-size-xl;
+  font-weight: $font-weight-bold;
+  color: $text-white;
+  letter-spacing: -0.5px;
+}
+
+.nav {
+  display: flex;
+  gap: $spacing-xl;
+
+  @include media-down($breakpoint-md) {
+    display: none;
+  }
+}
+
+.navLink {
+  color: $text-white;
+  font-size: $font-size-base;
+  font-weight: $font-weight-medium;
+  text-decoration: none;
+  padding: $spacing-sm;
+  border-radius: $radius-md;
+  transition: background-color $transition-fast;
+
+  &:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    color: $text-white;
+  }
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: $spacing-md;
+}
+
+.loginBtn {
+  color: $text-white;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+  text-decoration: none;
+  padding: $spacing-sm $spacing-md;
+  border-radius: $radius-md;
+  transition: background-color $transition-fast;
+
+  &:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    color: $text-white;
+  }
+}
+
+.registerBtn {
+  @include button-primary;
+  font-size: $font-size-sm;
+  padding: $spacing-sm $spacing-md;
+}

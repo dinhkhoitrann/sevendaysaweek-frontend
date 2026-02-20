@@ -1,0 +1,88 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-md;
+  background-color: $bg-white;
+  border-radius: $radius-lg;
+  padding: $spacing-lg;
+  box-shadow: $shadow-lg;
+
+  @include media-up($breakpoint-lg) {
+    flex-direction: row;
+    align-items: flex-end;
+  }
+
+  &.hero {
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  &.inline {
+    background-color: $bg-light;
+    box-shadow: none;
+    border: 1px solid $border-color;
+    padding: $spacing-md;
+  }
+}
+
+.inputGroup {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-xs;
+  min-width: 0;
+
+  @include media-up($breakpoint-lg) {
+    min-width: 150px;
+  }
+}
+
+.label {
+  display: flex;
+  align-items: center;
+  gap: $spacing-xs;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+  color: $text-secondary;
+}
+
+.icon {
+  font-size: $font-size-base;
+}
+
+.input {
+  @include input-base;
+  padding: $spacing-md;
+  font-size: $font-size-base;
+  min-height: 48px;
+
+  &::-webkit-calendar-picker-indicator {
+    cursor: pointer;
+    opacity: 0.6;
+    transition: opacity $transition-fast;
+
+    &:hover {
+      opacity: 1;
+    }
+  }
+}
+
+.submitBtn {
+  @include button-primary;
+  min-height: 48px;
+  padding: $spacing-md $spacing-xl;
+  font-size: $font-size-base;
+  white-space: nowrap;
+
+  @include media-up($breakpoint-lg) {
+    align-self: flex-end;
+  }
+
+  &:hover {
+    transform: translateY(-1px);
+    box-shadow: $shadow-md;
+  }
+}

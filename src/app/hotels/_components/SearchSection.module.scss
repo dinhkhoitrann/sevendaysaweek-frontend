@@ -1,0 +1,12 @@
+@use '../../../styles/variables' as *;
+@use '../../../styles/mixins' as *;
+
+.searchSection {
+  background-color: $bg-white;
+  padding: $spacing-lg 0;
+  border-bottom: 1px solid $border-color;
+}
+
+.container {
+  @include container;
+}

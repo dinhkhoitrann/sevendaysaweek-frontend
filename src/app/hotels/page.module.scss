@@ -1,0 +1,27 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+// Shared page-level styles
+.page {
+  min-height: 100%;
+}
+
+.container {
+  @include container;
+}
+
+// Error state (shared across page)
+.error {
+  @include flex-center;
+  flex-direction: column;
+  gap: $spacing-md;
+  padding: $spacing-3xl;
+  text-align: center;
+  background-color: rgba($error-color, 0.05);
+  border-radius: $radius-lg;
+
+  p {
+    color: $error-color;
+    margin: 0;
+  }
+}

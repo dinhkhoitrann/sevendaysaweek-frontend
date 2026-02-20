@@ -1,0 +1,244 @@
+@use '../../../styles/variables' as *;
+@use '../../../styles/mixins' as *;
+
+.page {
+  min-height: 100%;
+}
+
+.container {
+  @include container;
+}
+
+.loading,
+.error {
+  @include flex-center;
+  flex-direction: column;
+  gap: $spacing-md;
+  padding: $spacing-3xl;
+  text-align: center;
+  min-height: 50vh;
+
+  p {
+    color: $text-secondary;
+    margin: 0;
+  }
+}
+
+.error {
+  p {
+    color: $error-color;
+  }
+}
+
+// Header
+.header {
+  background-color: $bg-white;
+  padding: $spacing-xl 0;
+  border-bottom: 1px solid $border-color;
+}
+
+.stars {
+  display: flex;
+  gap: 2px;
+  margin-bottom: $spacing-sm;
+}
+
+.starFilled {
+  color: $secondary-color;
+  font-size: $font-size-lg;
+}
+
+.starEmpty {
+  color: $border-color;
+  font-size: $font-size-lg;
+}
+
+.name {
+  font-size: $font-size-2xl;
+  font-weight: $font-weight-bold;
+  color: $text-primary;
+  margin-bottom: $spacing-sm;
+
+  @include media-up($breakpoint-md) {
+    font-size: $font-size-3xl;
+  }
+}
+
+.location {
+  font-size: $font-size-base;
+  color: $text-secondary;
+  margin: 0;
+}
+
+// Content
+.content {
+  padding: $spacing-xl 0 $spacing-3xl;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $spacing-xl;
+
+  @include media-up($breakpoint-lg) {
+    grid-template-columns: 1fr 350px;
+  }
+}
+
+.main {
+  min-width: 0;
+}
+
+// Image Gallery
+.imageGallery {
+  margin-bottom: $spacing-xl;
+}
+
+.imagePlaceholder {
+  @include flex-center;
+  @include card;
+  height: 300px;
+  font-size: 6rem;
+  background: linear-gradient(135deg, $bg-gray 0%, $bg-light 100%);
+
+  @include media-up($breakpoint-md) {
+    height: 400px;
+  }
+}
+
+// Sections
+.section {
+  margin-bottom: $spacing-xl;
+
+  h2 {
+    font-size: $font-size-xl;
+    font-weight: $font-weight-bold;
+    color: $text-primary;
+    margin-bottom: $spacing-md;
+  }
+
+  p {
+    color: $text-secondary;
+    line-height: $line-height-relaxed;
+  }
+}
+
+.noRooms {
+  color: $text-light;
+  font-style: italic;
+}
+
+// Rooms List
+.roomsList {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-md;
+}
+
+.roomCard {
+  @include card;
+  @include flex-between;
+  padding: $spacing-lg;
+  cursor: pointer;
+  transition: all $transition-fast;
+  border: 2px solid transparent;
+
+  &:hover:not(.unavailable) {
+    border-color: $primary-light;
+  }
+
+  &.selected {
+    border-color: $primary-color;
+    background-color: rgba($primary-color, 0.02);
+  }
+
+  &.unavailable {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}
+
+.roomInfo {
+  h3 {
+    font-size: $font-size-lg;
+    font-weight: $font-weight-semibold;
+    color: $text-primary;
+    margin-bottom: $spacing-xs;
+  }
+
+  p {
+    font-size: $font-size-sm;
+    color: $text-secondary;
+    margin-bottom: $spacing-sm;
+  }
+}
+
+.roomPrice {
+  text-align: right;
+}
+
+.price {
+  display: block;
+  font-size: $font-size-xl;
+  font-weight: $font-weight-bold;
+  color: $primary-color;
+}
+
+.perNight {
+  font-size: $font-size-xs;
+  color: $text-light;
+}
+
+// Sidebar
+.sidebar {
+  position: sticky;
+  top: 100px;
+  height: fit-content;
+}
+
+.bookingCard {
+  @include card;
+  padding: $spacing-lg;
+
+  h3 {
+    font-size: $font-size-lg;
+    font-weight: $font-weight-bold;
+    color: $text-primary;
+    margin-bottom: $spacing-lg;
+  }
+}
+
+.formGroup {
+  margin-bottom: $spacing-md;
+
+  label {
+    display: block;
+    font-size: $font-size-sm;
+    font-weight: $font-weight-medium;
+    color: $text-secondary;
+    margin-bottom: $spacing-xs;
+  }
+}
+
+.selectedRoom {
+  background-color: $bg-light;
+  padding: $spacing-md;
+  border-radius: $radius-md;
+  margin-bottom: $spacing-md;
+
+  p {
+    margin: 0;
+    font-size: $font-size-sm;
+    color: $text-secondary;
+
+    &:first-child {
+      margin-bottom: $spacing-xs;
+    }
+  }
+}
+
+.totalPrice {
+  font-size: $font-size-xl !important;
+  font-weight: $font-weight-bold;
+  color: $primary-color !important;
+}
